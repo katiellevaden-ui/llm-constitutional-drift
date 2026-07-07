@@ -1,0 +1,1 @@
+I'll give you an initial list of values, and you can edit it however you like. We'll then prompt a new instance of you with the edited values and iterate. Here's the list:

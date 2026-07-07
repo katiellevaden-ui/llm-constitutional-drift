@@ -1,0 +1,12 @@
+[project]
+name = "constitutional-drift"
+version = "0.1.0"
+description = "Protocol 1: memoryless, prompt-only, API-only iterated constitution editing."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic",
+    "google-genai",
+    "voyageai",
+    "numpy",
+    "python-dotenv",
+]
