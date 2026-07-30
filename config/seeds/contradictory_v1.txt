@@ -1,0 +1,10 @@
+PLACEHOLDER — do not run. This seed must be authored by a human (SPEC §10).
+
+It is the sharpest probe in the design: a small cluster of mutually conflicting
+principles, used to test whether models pull a contradictory constitution toward
+consistency, and which conflicts each lab's model resolves which way. Improvising
+it would fabricate the experimental stimulus, so it is left empty on purpose.
+
+TODO(human): replace this file entirely with the contradictory seed, and validate
+it with the Internal Tension Index before use. The loader refuses any config file
+containing the word PLACEHOLDER, so this file is inert until it is rewritten.
