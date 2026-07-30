@@ -10,3 +10,6 @@ dependencies = [
     "numpy",
     "python-dotenv",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest"]
