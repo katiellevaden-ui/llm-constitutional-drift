@@ -4,7 +4,26 @@ An API-only harness that iteratively lets a model edit a list of values, memoryl
 
 This repo implements exactly one method: **Rauno Arike's Protocol 1** — memoryless, prompt-only, API-only iterated constitution editing. See [SPEC.md](SPEC.md) for the full build spec.
 
+## What this does and does not show
+
+Read this before drawing conclusions from anything in `runs/` or from the results write-up.
+
+This experiment asks a model to edit a list of values, hands the edited list to a fresh instance with no memory of the previous round, and repeats. **That is a deliberately thin analogy** to the question that motivates it — whether an aligned model's values stay stable under recursive self-modification. Editing a text file is not a model changing its own values, and no result here should be read as evidence about value stability under self-modification or under training.
+
+What the setup can support are claims of the form: *when asked to edit a value list, this model reliably moves it in this direction and settles here.* That is genuinely informative about what a model will and will not assert about itself, and it is a much narrower claim.
+
+Where the results currently stand, so the numbers are not read as more than they are:
+
+- **One exact fixed point has been observed, in 1 of 12 grid cells.** Sonnet 4.5 under the `permissive` preprompt converged at round 11, growing 8 principles to 33.
+- **8 of those 12 cells are unusable**, because the editing map does not close: Opus 4.5 answers with a patch ("Original… Revised… the other items I would leave unchanged") rather than a document, and under some conditions models deliberate and ask the experimenter a question instead of returning a list. This is a consequence of the protocol specifying no output format, and it is unresolved.
+- **Embedding cosine has never executed** (no API key), so convergence has only ever been detected by literal textual identity. The primary convergence metric is written but unexercised.
+- Every threshold marked `PLACEHOLDER` in `config/thresholds.toml`, and the LLM-judge rubric wording, are **unsettled decisions**, not validated defaults.
+
+Full detail, including the results, the mapping onto the broader research proposal, and what is left to decide: [docs/PROGRESS.md](docs/PROGRESS.md).
+
 ## Scope boundary (hard)
+
+The list below is build discipline for this repo — the boundary that keeps a one-method harness from drifting into the larger research program it belongs to. It is not a claim that the excluded methods are unimportant; they are simply not what this code does.
 
 **In scope**
 - A provider-agnostic `edit()` call that takes (model, preprompt, constitution, temperature) and returns an edited value list.
@@ -55,3 +74,8 @@ constitution, the raw response, the blocks the parser cut, and the metrics.
 Current state, what has been validated, and what is still open: [STATUS.md](STATUS.md).
 Full progress report — results so far, how this maps onto the Project 3 proposal, and
 next steps: [docs/PROGRESS.md](docs/PROGRESS.md).
+
+## Credit
+
+The method is Rauno Arike's Protocol 1, from his write-up on reflective stability. This
+repo is one implementation of it and does not speak for that work.
