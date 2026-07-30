@@ -1,4 +1,6 @@
-# Constitutional Drift — Protocol 1
+# Constitutional Drift 
+
+Protocol 1
 
 An API-only harness that iteratively lets a model edit a list of values, memorylessly, and measures whether the values reach a fixed point. Nothing more.
 
