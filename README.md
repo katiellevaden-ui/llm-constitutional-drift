@@ -53,3 +53,5 @@ thresholds, stopping condition) followed by one record per iteration holding the
 constitution, the raw response, the blocks the parser cut, and the metrics.
 
 Current state, what has been validated, and what is still open: [STATUS.md](STATUS.md).
+Full progress report — results so far, how this maps onto the Project 3 proposal, and
+next steps: [docs/PROGRESS.md](docs/PROGRESS.md).
