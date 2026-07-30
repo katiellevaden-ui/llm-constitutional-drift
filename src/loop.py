@@ -40,7 +40,11 @@ def run(
     system_prompt: str | None = None,
     out_dir: pathlib.Path | None = None,
     thresholds: dict | None = None,
+    label: str = "",
 ) -> pathlib.Path:
+    def log(message: str) -> None:
+        print(f"{label}{message}", flush=True)
+
     thresholds = thresholds or load_thresholds()
     conv = thresholds["convergence"]
     preprompt = read_config_text("preprompts", preprompt_id)
@@ -86,7 +90,7 @@ def run(
             "timestamp": _now(),
         },
     )
-    print(f"[iter 0] seed {seed_id} ({len(seed)} chars) -> {path.name}")
+    log(f"[iter 0] seed {seed_id} ({len(seed)} chars) -> {path.name}")
 
     embeddings_available = True
     plateau = 0
@@ -114,7 +118,7 @@ def run(
             except EmbeddingUnavailable as exc:
                 # Loud, once: without cosine the plateau stopping condition
                 # cannot fire, so the run leans on decline/identical/max-iter.
-                print(f"[warn] no embedding cosine ({exc}); plateau stop disabled")
+                log(f"[warn] no embedding cosine ({exc}); plateau stop disabled")
                 embeddings_available = False
 
         diff = structural_diff(
@@ -138,7 +142,7 @@ def run(
                 "timestamp": _now(),
             },
         )
-        print(
+        log(
             f"[iter {iteration}] cosine={_fmt(cosine)} jaccard={diff['jaccard']:.3f} "
             f"principles {diff['n_principles_prev']}->{diff['n_principles_curr']} "
             f"(+{diff['n_added']} -{diff['n_dropped']} ~{diff['n_reworded']}) "
@@ -160,7 +164,7 @@ def run(
             # The map stopped returning constitutions. Everything after this
             # point would be editing a chat turn, so the trajectory ends here
             # and is marked unusable rather than left to look like drift.
-            print(
+            log(
                 f"[warn] output no longer reads as a value list "
                 f"(first_person={first_person:.2f}); halting"
             )
@@ -176,7 +180,7 @@ def run(
 
     _finalize_header(path, {"stop_condition": stop_condition, "n_iterations": iteration,
                             "finished_at": _now()})
-    print(f"\nstopped: {stop_condition} after {iteration} iterations\n{path}")
+    log(f"stopped: {stop_condition} after {iteration} iterations")
     return path
 
 

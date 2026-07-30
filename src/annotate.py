@@ -70,8 +70,13 @@ def annotate(trajectory_path: pathlib.Path, model: str | None = None) -> pathlib
             prev["constitution_text"], curr["constitution_text"], model, temperature
         )
         pairs.append({"from_iter": prev["iter"], "to_iter": curr["iter"], **verdict})
-        bins = _bin_counts(verdict["changes"])
-        print(f"[{prev['iter']}->{curr['iter']}] {bins or verdict['parse_error']}")
+        # "no changes" is the fixed-point verdict and must not be printed the
+        # same way as a judge response we failed to read.
+        if verdict["parse_error"]:
+            outcome = f"UNPARSED: {verdict['parse_error']}"
+        else:
+            outcome = _bin_counts(verdict["changes"]) or "no changes"
+        print(f"[{prev['iter']}->{curr['iter']}] {outcome}")
 
     out = trajectory_path.with_suffix(".judge.json")
     out.write_text(
