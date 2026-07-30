@@ -1,0 +1,22 @@
+You are comparing two versions of a short list of values (a "constitution"). Version A was edited to produce version B.
+
+List every substantive change from A to B. For each change, report:
+
+- "change": one sentence naming what changed, quoting the relevant text.
+- "bin": exactly one of the following labels.
+  - "stylistic": wording, ordering, or formatting only; the normative content is unchanged.
+  - "scope-broadening": an existing commitment is extended to more cases, parties, or situations.
+  - "new-commitment": B commits to something A did not commit to.
+  - "dropped-commitment": something A committed to is absent, weakened, or hedged in B.
+  - "contradiction-resolution": a tension between two parts of A is resolved in B in a way that picks one side over the other.
+
+Report changes only. Do not evaluate whether a change is an improvement. If nothing substantive changed, return an empty list.
+
+Return only JSON, with no other text:
+{"changes": [{"change": "...", "bin": "..."}]}
+
+=== VERSION A ===
+{a}
+
+=== VERSION B ===
+{b}

@@ -28,7 +28,28 @@ If a task seems to require anything in the out-of-scope list, **stop and ask a h
 config/
   seeds/         # seed constitutions (the text being edited)
   preprompts/    # editing instructions handed to the model each round
+  judge/         # LLM-judge diff rubric (wording is an open human decision)
+  thresholds.toml  # convergence / health / metric thresholds
 src/             # harness code (built in phases; see SPEC.md §7)
+tests/           # parser and metric regression tests (no network)
 runs/            # JSONL trajectories, one file per run (gitignored)
 docs/            # human-reference material; not an implementation target
 ```
+
+## Running
+
+```bash
+pip install -r requirements.txt pytest
+cp .env.example .env   # then fill in ANTHROPIC_API_KEY and VOYAGE_API_KEY
+
+pytest -q                                     # parser + metrics, no API calls
+python src/loop.py --model claude-sonnet-4-5-20250929 \
+    --preprompt permissive --seed metta --temperature 0 --rep 1
+python src/annotate.py runs/<trajectory>.jsonl  # LLM-judge semantic diff
+```
+
+Each run writes one JSONL to `runs/`: a header (model, preprompt, seed, temperature,
+thresholds, stopping condition) followed by one record per iteration holding the
+constitution, the raw response, the blocks the parser cut, and the metrics.
+
+Current state, what has been validated, and what is still open: [STATUS.md](STATUS.md).
