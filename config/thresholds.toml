@@ -22,6 +22,8 @@ max_iterations = 15
 # T=0): healthy rounds ran 0.86-1.00 (Sonnet 4.5), the derailed run fell to
 # 0.56 then 0.06 (Haiku 4.5). Set to 0 to disable the guard.
 min_first_person_fraction = 0.60   # PLACEHOLDER — SPEC §10
+min_principle_count_ratio = 0.5
+min_char_count_ratio = 0.5
 
 [structural]
 # Similarity at or above this counts a principle as reworded rather than

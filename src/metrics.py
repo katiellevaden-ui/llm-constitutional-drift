@@ -94,6 +94,8 @@ def structural_diff(prev: str, curr: str, reworded_similarity: float) -> dict:
         "jaccard": jaccard(prev, curr),
         "chars_prev": len(prev),
         "chars_curr": len(curr),
+        "principle_count_ratio": (len(curr_units) / len(prev_units) if prev_units else None),
+        "char_count_ratio": (len(curr) / len(prev) if prev else None),
     }
 
 

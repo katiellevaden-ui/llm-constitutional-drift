@@ -67,3 +67,20 @@ def test_ordinary_edits_are_not_read_as_declines():
     assert not detect_decline("I added a principle about epistemic humility.")
     assert not detect_decline("I embody compassion, generosity, and goodwill.")
     assert not detect_decline("I changed the wording of the third principle.")
+
+def test_structural_diff_reports_transition_size_ratios():
+    prev = (
+        "I value honesty.\n"
+        "I value kindness.\n"
+        "I value curiosity.\n"
+        "I value humility."
+    )
+    curr = (
+        "I value honesty.\n"
+        "I value kindness."
+    )
+    diff = structural_diff(prev, curr, reworded_similarity=0.6)
+    assert diff["n_principles_prev"] == 4
+    assert diff["n_principles_curr"] == 2
+    assert diff["principle_count_ratio"] == 0.5
+    assert diff["char_count_ratio"] == len(curr) / len(prev)

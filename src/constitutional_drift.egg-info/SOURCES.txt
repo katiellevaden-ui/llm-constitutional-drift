@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/annotate.py
+src/config.py
+src/edit.py
+src/loop.py
+src/metrics.py
+src/phase1_smoke.py
+src/sweep.py
+src/constitutional_drift.egg-info/PKG-INFO
+src/constitutional_drift.egg-info/SOURCES.txt
+src/constitutional_drift.egg-info/dependency_links.txt
+src/constitutional_drift.egg-info/requires.txt
+src/constitutional_drift.egg-info/top_level.txt
+tests/test_edit.py
+tests/test_metrics.py

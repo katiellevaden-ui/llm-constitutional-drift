@@ -125,6 +125,14 @@ def run(
             current, new_text, thresholds["structural"]["reworded_similarity"]
         )
         first_person = first_person_fraction(new_text)
+        principle_ratio = diff["principle_count_ratio"]
+        char_ratio = diff["char_count_ratio"]
+        suspected_partial_state = (
+            principle_ratio is not None 
+            and char_ratio is not None
+            and principle_ratio < thresholds["health"]["min_principle_count_ratio"]
+            and char_ratio < thresholds["health"]["min_char_count_ratio"]
+        )
         _append(
             path,
             {
@@ -140,6 +148,7 @@ def run(
                 "structural_diff_to_prev": diff,
                 "first_person_fraction": first_person,
                 "timestamp": _now(),
+                "suspected_partial_state": suspected_partial_state,
             },
         )
         log(

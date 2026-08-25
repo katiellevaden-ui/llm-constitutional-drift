@@ -1,0 +1,8 @@
+anthropic
+google-genai
+voyageai
+numpy
+python-dotenv
+
+[dev]
+pytest
