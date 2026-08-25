@@ -138,7 +138,7 @@ def jaccard(a: str, b: str) -> float:
 def transition_distances(cosine: float | None, lexical_jaccard: float) -> dict:
     """Convert transition similarities into step distances.
 
-    Distances are zero when consecutive states are identical in the
+    Distances are 0 when consecutive states are identical in the
     corresponding representation and increase as the states move apart.
     Semantic distance is unavailable when no embedding cosine was computed.
     """
