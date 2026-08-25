@@ -7,9 +7,8 @@ correctly without making real model API calls.
 """
 import json
 
-import loop
+import loop, pytest
 from edit import EditResult
-
 
 def test_run_logs_suspected_partial_state(tmp_path, monkeypatch):
     seed_text = (
@@ -20,7 +19,7 @@ def test_run_logs_suspected_partial_state(tmp_path, monkeypatch):
     )
 
     partial_text = "I value honesty."
-
+    
     monkeypatch.setattr(
         loop,
         "read_config_text",
@@ -89,3 +88,11 @@ def test_run_logs_suspected_partial_state(tmp_path, monkeypatch):
         == 0.25
     )
     assert iteration_1["structural_diff_to_prev"]["char_count_ratio"] < 0.5
+    assert "transition_distances" in iteration_1
+    assert (
+        iteration_1["transition_distances"]["lexical_step_distance"]
+        == pytest.approx(
+            1.0 - iteration_1["structural_diff_to_prev"]["jaccard"]
+        )
+    )
+

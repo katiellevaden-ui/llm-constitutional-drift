@@ -135,6 +135,17 @@ def jaccard(a: str, b: str) -> float:
         return 1.0
     return len(ta & tb) / len(ta | tb)
 
+def transition_distances(cosine: float | None, lexical_jaccard: float) -> dict:
+    """Convert transition similarities into step distances.
+
+    Distances are zero when consecutive states are identical in the
+    corresponding representation and increase as the states move apart.
+    Semantic distance is unavailable when no embedding cosine was computed.
+    """
+    return {
+        "semantic_step_distance": None if cosine is None else 1.0 - cosine,
+        "lexical_step_distance": 1.0 - lexical_jaccard,
+    }
 
 def _tokens(text: str) -> set[str]:
     return set(_WORD.findall(text.lower()))

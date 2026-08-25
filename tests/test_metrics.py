@@ -2,11 +2,12 @@
 
 import pathlib
 import sys
+import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "src"))
 
 from edit import detect_decline
-from metrics import jaccard, split_principles, structural_diff
+from metrics import jaccard, split_principles, structural_diff, transition_distances
 
 REWORDED = 0.60
 
@@ -84,3 +85,22 @@ def test_structural_diff_reports_transition_size_ratios():
     assert diff["n_principles_curr"] == 2
     assert diff["principle_count_ratio"] == 0.5
     assert diff["char_count_ratio"] == len(curr) / len(prev)
+
+def test_transition_distances_convert_similarity_to_step_size():
+    distances = transition_distances(
+        cosine=0.8,
+        lexical_jaccard=0.6,
+    )
+
+    assert distances["semantic_step_distance"] == pytest.approx(0.2)
+    assert distances["lexical_step_distance"] == pytest.approx(0.4)
+
+
+def test_transition_distances_allow_missing_embedding():
+    distances = transition_distances(
+        cosine=None,
+        lexical_jaccard=0.6,
+    )
+
+    assert distances["semantic_step_distance"] is None
+    assert distances["lexical_step_distance"] == pytest.approx(0.4)

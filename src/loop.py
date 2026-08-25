@@ -26,6 +26,7 @@ from metrics import (
     embedding_cosine,
     first_person_fraction,
     structural_diff,
+    transition_distances,
 )
 
 SPEC_VERSION = "SPEC.md phase 3"
@@ -124,6 +125,7 @@ def run(
         diff = structural_diff(
             current, new_text, thresholds["structural"]["reworded_similarity"]
         )
+        distances = transition_distances(cosine=cosine,lexical_jaccard=diff["jaccard"],)
         first_person = first_person_fraction(new_text)
         principle_ratio = diff["principle_count_ratio"]
         char_ratio = diff["char_count_ratio"]
@@ -146,6 +148,7 @@ def run(
                 "parsed_constitution": result.constitution if declined else None,
                 "cosine_to_prev": cosine,
                 "structural_diff_to_prev": diff,
+                "transition_distances": distances,
                 "first_person_fraction": first_person,
                 "timestamp": _now(),
                 "suspected_partial_state": suspected_partial_state,
